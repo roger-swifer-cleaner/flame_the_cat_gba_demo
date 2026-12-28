@@ -279,6 +279,10 @@ class PrintingText{
     }
 }
 
+let badlinks
+let stage
+let rc
+let interaction
 const linktoDeadnet = "http://localhost:8000/"
 
 const preloadAssets = []
@@ -298,33 +302,12 @@ function preloadImage(img) {
     preloadAssets.push(img)
 }
 
-const badlinks = Array.from(document.getElementsByClassName("Bad-links"))
-badlinks.forEach(element => { element.style.visibility = "hidden" });
+
 
 function highlightLink(element) {
     element.style.visibility = "visible"
     element.classList.add("highlightLink");
 }
-
-const stage = document.getElementById("GameWindow")
-const rc = document.createElement('img')
-rc.src = "./funnybox/rc/sleep.gif"
-rc.style.scale = "2 2";
-rc.style.position = "absolute"
-rc.style.left = "350px"
-rc.style.top = "140px"
-
-
-const interaction = document.createElement('img')
-interaction.src = "./funnybox/rc/interaction.gif"
-interaction.style.scale = "2 2";
-interaction.style.position = "absolute"
-interaction.style.left = "350px"
-interaction.style.top = "100px"
-interaction.style.visibility = "hidden";
-
-stage.append(rc)
-stage.append(interaction)
 
 async function wait(seconds, freeze = 17) {
     if (typeof(seconds) == 'function') {
@@ -465,7 +448,34 @@ async function onTalk() {
         cutscene = false
     } else {textprinter?.skipText()}
 }
-                    
-rc.addEventListener("click", () => {onTalk()})
 
-wait(main)
+
+window.onload=function() {
+    badlinks = Array.from(document.getElementsByClassName("Bad-links"))
+    badlinks.forEach(element => { element.style.visibility = "hidden" });
+
+    stage = document.getElementById("GameWindow")
+    rc = document.createElement('img')
+    interaction = document.createElement('img')
+    rc.src = "./funnybox/rc/sleep.gif"
+    rc.style.scale = "2 2";
+    rc.style.position = "absolute"
+    rc.style.left = "350px"
+    rc.style.top = "140px"
+
+    interaction.src = "./funnybox/rc/interaction.gif"
+    interaction.style.scale = "2 2";
+    interaction.style.position = "absolute"
+    interaction.style.left = "350px"
+    interaction.style.top = "100px"
+    interaction.style.visibility = "hidden";
+
+    stage.append(rc)
+    stage.append(interaction)
+
+    rc.addEventListener("click", () => {onTalk()})
+
+    wait(main)
+}
+
+
