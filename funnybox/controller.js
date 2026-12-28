@@ -106,7 +106,7 @@ class PrintingText{
                 if (input == "reset") {delete this.currentStyle["text-indent"]; this.newLine();}
                 else {this.currentStyle["text-indent"] = input; this.newLine();}
             },
-            "wait": (input) => {this.wait(+input)},
+            "wait": (input) => { if (this.skip) {return} else {this.wait(+input)}},
             "noskip": (input) => {this._noskip = true;},
             "next": (input) => {this._next = true;},
             "instant": (input) => {},
@@ -283,7 +283,7 @@ let badlinks
 let stage
 let rc
 let interaction
-const linktoDeadnet = "http://localhost:8000/"
+const linktoDeadnet = ""
 
 const preloadAssets = []
 preloadAssets.push(new Audio('./funnybox/rc/talk.ogg'))
@@ -421,24 +421,31 @@ async function onTalk() {
                     "But knowing my history, I'll probably make a few more complicated hunks 'o junks from scratch " + 
                     "before I learn how to use a real game engine. I come from minecraft datapacks, overbaked code is my jam."); break;
             case 9: 
-  
                 await talk(
                     `Um. Since I have you... mind if you check out [link:${linktoDeadnet}][color:lightskyblue]this other game[color:reset][link:reset] I made for a class? [deadnet][wait:2]` +
                     "Its set in the same cat-ish universe and written infinitely worse."); break;
             case 10: 
                 rc.src = "./funnybox/rc/nerves.png";
-                await talk("... I never said I was good at writing."); break;
+                await talk("Wait... is the link broken? [wait:1]Oh, I see. I might have to spend a lot of time remaking it, because p5play has some wierd licencing stuff that I'd rather not deal with."); break;
+                // p5play prohibits use in classes and computer science specifically (... I used it because we had to use p5js and i didn't want to code collision)
+                // p5play requires usage of its loading screen (kinda ruins the vibe you know?)
             case 11: 
-                rc.src = "./funnybox/rc/what.png";
+                rc.src = "./funnybox/rc/cringemobile.png";
+                await talk("that sucks"); 
+                break;
+            case 12: textbox.remove(); textprinter.sound.play('./funnybox/rc/talk.ogg'); break;
+            case 14: 
+                openTextbox();
+                rc.src = "./funnybox/rc/what.png"; "./funnybox/rc/what.png";
                 await talk("What?"); break;
-            case 12: 
+            case 15: 
                 rc.src = "./funnybox/rc/what.png";
                 await talk("Should I have more to say?"); break;
-            case 13: 
+            case 16: 
                 rc.src = "./funnybox/rc/cringemobile.png";
-                await talk("Ok fine. I guess I have some other links you can explore as well. [badlinks][wait:2]" +
+                await talk("Ok fine. I guess I have some other links you can explore as well. [badlinks][wait:1]" +
                     "I'm like... not active at all as of writing. But you can have your fun exploring I guess." ); break;
-            case 14: 
+            case 17: 
                 textbox.remove(); isinteractionavaliable = false;
                 await wait(3);
                 rc.src = "./funnybox/rc/what.png";
