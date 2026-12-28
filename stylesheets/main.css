@@ -1,13 +1,112 @@
-html,
-body,
+@font-face {
+    font-family: "PixelVerdana";
+    src: url("../funnybox/font/pixelated-verdana-regular-12.otf");
+    font-weight: normal;
+    font-style: normal;
+}
+
+
+body {
+  background-image: url("ftc_background.jpg");
+  background-size: 40ex;
+  background-color: rgb(184, 255, 181);
+  animation-name: its-like-the-green-room;
+  animation-duration: 20s;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+  padding: 40px;
+  font-size:16px;
+  text-align: center;
+}
+
 .content {
   height: 100%;
   width: 100%;
   font-family: "Consolas", "Courier New", sans-serif;
   background-color: #222;
   color: #eee;
-  padding: 0;
-  margin: 0;
-  min-width: 960px;
-  text-align: center;
+}
+
+@keyframes its-like-the-green-room {
+  0% {background-position: 0 0;}
+  100% {background-position: -40ex -40ex;}
+}
+
+.body-border {
+    image-rendering: pixelated;
+    color: #ffefc3;
+    background-color: #380c00;
+    border-width: 32px;
+    border-image-source: url("ftc-textbox.png");
+    border-image-outset: 8px;
+    border-image-slice: 8;
+    border-image-width: 16px;
+    border-image-repeat: stretch;
+    font-family: "PixelVerdana", Verdana, sans-serif;
+    max-width: 500px;
+    min-width: 400px;
+    padding: 20px;
+    margin: 2rem auto;
+}
+
+.body-links {
+    width: 100;
+    height: 0;
+    padding: 5px;
+    margin: 2rem auto;
+    transform: translateY(90px);
+}
+
+.game-textbox-boarder {
+    image-rendering: pixelated;
+    color: #ffefc3;
+    background-color: #380c00;
+    border-width: 32px;
+    border-image-source: url("ftc-textbox.png");
+    border-image-outset: 8px;
+    border-image-slice: 8;
+    border-image-width: 16px;
+    border-image-repeat: stretch;
+    font-family: "PixelVerdana", Verdana, sans-serif;
+    padding: 10px;
+    text-align: left;
+}
+
+#GameWindow {
+  image-rendering: pixelated;
+  display: grid;
+  justify-items: start;
+  align-items: start;
+  position: relative;
+}
+
+#GameWindow > * {
+  grid-column-start: 1;
+  grid-row-start: 1;
+}
+
+.Link {
+  height: 25px;
+  margin: 5px;
+}
+
+.highlightLink {
+    animation: link-beacon 1s linear forwards;
+}
+
+@keyframes link-beacon {
+    0% { box-shadow: 0px 10px 10px #ffefc3ff,
+      0px 20px 10px #ffefc3ff,
+      0px -10px 10px #ffefc3ff,
+      0px -20px 10px #ffefc3ff; 
+      background-color: #ffefc3ff;
+    }
+
+    100% {
+    box-shadow: 0px 0px 0px #ffefc300,
+    0px 0px 0px #ffefc300,
+    0px 0px 0px #ffefc300,
+    0px 0px 0px #ffefc300; 
+    background-color: #ffefc300;
+    }
 }

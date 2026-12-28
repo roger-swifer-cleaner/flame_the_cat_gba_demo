@@ -7,22 +7,43 @@
   <link rel="stylesheet" href="./stylesheets/main.css">
   <link rel="shortcut icon" href="./favicon.ico">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>My Demo Site</title>
+  <title>Flame the Cat GBA</title>
 </head>
 
 <body>
-  <h1 style="text-transform: uppercase;font-size: 54px;padding-top:0.7em;margin-top:0">Welcome to my site.</h1>
-  <iframe src="./mgba-player.html" style="width:396px;height:264px;margin:0 auto;display:block;"></iframe>
-  <p>Click to play.</p>
-  <p>Default controls are:</p>
-  <p>
-    B: Z<br />
-    A: X<br />
-    Left Shoulder: A<br />
-    Right Shoulder: S<br />
-    Start: Enter<br />
-    Select: Backspace<br />
-    D-Pad: Arrow Keys
-  </p>
+    <script type="module" src="/funnybox/controller.js"></script>
+    <div class="body-border">
+      <iframe src="./mgba-player.html" style="width:396px;height:264px;margin:40px auto;display:block;border-width:0px;"></iframe>
+      <div style = "display:flex;margin:20px;">
+        <img src="./stylesheets/ftc-box.jpg",width = 200px, height = 200px; style="margin:20px;box-shadow: 5px 5px 0px #cc4400;">
+        <div>
+          <p> A small GBA game demo about cats made for a 2025 college final. Most of it was made in 1 month — but it has recieved a few bugfixes from its initial release.</p>
+          <p> Follow Flame and Wave into the forest to see what shook their village! What foes await in their world of magic and nature? Is this only a sign of a greater threat?</p>
+        </div>
+      </div>
+      <p>Click to play.</p>
+      <p>Default controls are:</p>
+      <p>
+        B: Z<br />
+        A: X<br />
+        Left Shoulder: A<br />
+        Right Shoulder: S<br />
+        Start: Enter<br />
+        Select: Backspace<br />
+        D-Pad: Arrow Keys
+      </p>
+      <div style = "width:1px;height:150px;", id = "GameWindow">
+        <div class="body-links" style = "display:flex;">
+            <a href="https://www.deviantart.com/swiff-r/gallery"><img class="Bad-links Link" src="./funnybox/links/deviantart-logo.png" ></a>
+            <a href="https://www.tumblr.com/catphren-swiffr"><img class="Bad-links Link" src="./funnybox/links/tumblr2.png" ></a>
+            <a href="https://www.youtube.com/@swiff_r"><img class="Bad-links Link" src="./funnybox/links/YouTube2.png" ></a>
+            <a href="https://modrinth.com/user/Roger_Swifer_Cleaner"><img class="Bad-links Link" src="./funnybox/links/modrinth2.png" ></a>
+            <a href="https://www.planetminecraft.com/member/rswiff_r/"><img class="Bad-links Link" src="./funnybox/links/planet_minecraft.png" ></a>
+            <a href="https://sketchfab.com/swiff_r"><img class="Bad-links Link" src="./funnybox/links/sketch_fab.png" ></a>
+            <a href=""><img id="Deadnet-Link" class="Link" src="./funnybox/links/deadnet.png" ></a>
+        </div>
+      </div>
+  </div>
+
 </body>
 </html>
