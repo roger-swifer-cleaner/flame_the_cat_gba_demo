@@ -1,20 +1,36 @@
-class TextSoundBuffer {
+class TextSoundBuffer { 
+    //Dang it. Had to recode this for phones.
+    //And by recode, i mean - ask greater powers because im not in the market to learn javascript optimization rn.
     constructor() {
-        this.soundBuffer = []
+        this.context = new AudioContext()
+        this.buffers = new Map();
     }
 
-    play(sound) {
-        const au = new Audio(sound)
-        au.play()
-        this.soundBuffer.push(au)
-        this.soundBuffer = this.soundBuffer.filter( (aud) => {return aud.ended==false})
+    async load(sound) {
+        const response = await fetch(sound);
+        const data = await response.arrayBuffer();
+        const buffer = await this.context.decodeAudioData(data);
+        this.buffers.set(sound, buffer);
+    }
+
+    async play(sound) {
+        if (this.context.state === "suspended") {
+            await this.context.resume();
+        }
+        const buffer = this.buffers.get(sound);
+        if (!buffer) return;
+
+        const source = this.context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(this.context.destination);
+        source.start();
     }
 }
-
+const soundBuffer = new TextSoundBuffer()
 class PrintingText{
     constructor(rawtext, parent, extra) {
         //Optional Pieces:
-        this.sound = new TextSoundBuffer()
+        this.sound = soundBuffer
         if (extra.inputs) {this.inputs = extra.inputs}
         this.voice = extra.voice
         this.event = extra.event
@@ -286,8 +302,6 @@ let interaction
 const linktoDeadnet = ""
 
 const preloadAssets = []
-preloadAssets.push(new Audio('./funnybox/rc/talk.ogg'))
-preloadAssets.push(new Audio('./funnybox/rc/click.ogg'))
 preloadImage("./funnybox/rc/spook.gif")
 preloadImage("./funnybox/rc/spook.png")
 preloadImage("./funnybox/rc/talk.png")
@@ -295,6 +309,8 @@ preloadImage("./funnybox/rc/cringemobile.png")
 preloadImage("./funnybox/rc/nerves.png")
 preloadImage("./funnybox/rc/smug_a_f.gif")
 preloadImage("./funnybox/rc/what.png")
+soundBuffer.load('./funnybox/rc/talk.ogg')
+soundBuffer.load('./funnybox/rc/click.ogg')
 
 function preloadImage(img) {
     const ime = new Image();
@@ -320,13 +336,6 @@ async function wait(seconds, freeze = 17) {
 }
 
 let isinteractionavaliable = true
-function main() {
-    if (rc.matches(':hover') && isinteractionavaliable) {
-        interaction.style.visibility = "visible";
-    } else {
-        interaction.style.visibility = "hidden";
-    }
-}
 
 /**@type {HTMLDivElement} */
 let textbox
@@ -470,6 +479,16 @@ window.onload=function() {
     rc.style.left = "350px"
     rc.style.top = "140px"
 
+    rc.addEventListener("mouseenter", () => {
+        if (isinteractionavaliable) {
+            interaction.style.visibility = "visible";
+        }
+    });
+
+    rc.addEventListener("mouseleave", () => {
+        interaction.style.visibility = "hidden";
+    });
+
     interaction.src = "./funnybox/rc/interaction.gif"
     interaction.style.scale = "2 2";
     interaction.style.position = "absolute"
@@ -481,8 +500,6 @@ window.onload=function() {
     stage.append(interaction)
 
     rc.addEventListener("click", () => {onTalk()})
-
-    wait(main)
 }
 
 
